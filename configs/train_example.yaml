@@ -1,0 +1,51 @@
+project:
+  name: sizeresgraph
+  random_seed: 1729
+
+paths:
+  graph_arrays: ../../data_release/data/graph_arrays.npz
+  output_dir: outputs/example_run
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+
+data:
+  split_array: split
+  target_array: target
+  train_value: train
+  validation_value: val
+  test_value: test
+  low_gap_quantiles: [0.05, 0.10, 0.20]
+  top_k: [50, 100, 200]
+
+model:
+  hidden_dim: 300
+  depth: 3
+  dropout: 0.10
+  ffn_hidden_dim: 300
+  ffn_num_layers: 2
+  readout: weak_size_residual
+  aggregation_norm: 100.0
+  size_residual_scale: 0.10
+  message_bias: false
+  weight_initialization: xavier_normal
+
+training:
+  device: auto
+  batch_size: 128
+  eval_batch_size: 128
+  max_epochs: 140
+  patience: 140
+  early_stopping_min_delta: 0.0
+  optimizer: adam
+  learning_rate: 0.0001
+  weight_decay: 0.0
+  lr_schedule: noam
+  init_lr: 0.0001
+  max_lr: 0.001
+  final_lr: 0.0001
+  warmup_epochs: 2.0
+  loss: mse
+  gradient_clip_norm: 0.0
+  save_checkpoint: true
