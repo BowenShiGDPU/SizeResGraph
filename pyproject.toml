@@ -7,6 +7,7 @@ name = "sizeresgraph"
 version = "0.1.0"
 description = "Directed bond-message graph regression with weak size-residual readout for conjugated repeat-unit gap prediction."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.23",
@@ -19,4 +20,3 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
-

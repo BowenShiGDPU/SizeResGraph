@@ -41,3 +41,6 @@ The training script writes predictions, metrics, training history, and an option
 
 All paths and hyperparameters are controlled by the YAML configuration. The training script fixes Python, NumPy, and PyTorch random states from `project.random_seed`, records dataset shapes, and logs each major processing step.
 
+## License
+
+This code is released under the MIT License.
